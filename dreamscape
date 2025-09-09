@@ -1,0 +1,51 @@
+#include <windows.h>
+#include <iostream>
+
+int main() {
+    // Crear el temporizador
+    HANDLE hTimer = CreateWaitableTimer(NULL, TRUE, NULL);
+    if (!hTimer) {
+        std::cerr << "Error creando el temporizador\n";
+        return 1;
+    }
+
+    LARGE_INTEGER liDueTime;
+    liDueTime.QuadPart = -2LL * 60 * 10000000LL; // 2 minutos
+
+    if (!SetWaitableTimer(hTimer, &liDueTime, 0, NULL, NULL, TRUE)) {
+        std::cerr << "SetWaitableTimer falló\n";
+        CloseHandle(hTimer);
+        return 1;
+    }
+
+    std::cout << "Temporizador programado para 2 minutos.\n";
+
+    WaitForSingleObject(hTimer, INFINITE);
+
+    // Simular tecla Shift (presionar y soltar)
+    INPUT input[2] = {};
+    input[0].type = INPUT_KEYBOARD;
+    input[0].ki.wVk = VK_SHIFT;       // tecla Shift
+    input[0].ki.dwFlags = 0;           // presionar
+
+    input[1].type = INPUT_KEYBOARD;
+    input[1].ki.wVk = VK_SHIFT;
+    input[1].ki.dwFlags = KEYEVENTF_KEYUP; // soltar
+
+    SendInput(2, input, sizeof(INPUT));
+
+    // Reproducir audio
+    system("start https://www.youtube.com/watch?v=BbzAjpN7dCE&list=RDBbzAjpN7dCE&start_radio=1");
+
+
+    CloseHandle(hTimer);
+    return 0;
+}
+
+
+    // Reproducir audio al despertar (cambia la ruta a tu archivo)
+
+
+
+
+
